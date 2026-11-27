@@ -1,0 +1,18 @@
+{
+  "name": "FruitStudio AI — Histórias & Vídeos 3D",
+  "short_name": "FruitStudio",
+  "description": "Crie roteiros virais de 1 a 12 capítulos, personagens 3D de frutas e vídeos prontos para TikTok e Reels direto pelo celular.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
