@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
 - Nome: ${body.name}
 - Categoria: ${category}
 - Personalidade desejada: ${body.personality || "Divertido, expressivo e carismático"}
-- Acessórios / Detalhes visuais: ${body.accessories || "Corpo humano atlético e bonito (físico fitness padrão) com a cabeça sendo a própria fruta, rosto expressivo"}
+- Acessórios / Detalhes visuais: ${body.accessories || "Corpo humano bonito e bem proporcionado com roupa estilosa e acessórios (ex: brincos), cabeça sendo a própria fruta, rosto humano muito expressivo"}
 
 REGRAS DE COR OBRIGATÓRIAS:
 - Use EXCLUSIVAMENTE as cores naturais e reais de "${body.name}" (por exemplo: Pitaya é rosa-magenta vibrante com pontas verdes; Kiwi é marrom peludo por fora e verde vibrante por dentro; Coco Verde é verde vivo; Uva/Açaí/Jabuticaba é roxo escuro brilhante; Melancia é verde listrado; Banana é amarela; Morango é vermelho vivo com pontinhos amarelos).
@@ -66,7 +66,7 @@ Responda EXCLUSIVAMENTE em JSON válido:
   "secondaryColor": "#HEX de um tom mais escuro da cor natural de ${body.name} para sombra/volume 3D",
   "accentColor": "#HEX da cor natural da folha, coroa, polpa ou detalhe de ${body.name}",
   "expression": "Escolha EXATAMENTE um entre: angry | happy | cool | shocked | smug | sad | zen | dramatic",
-  "visualDescription": "Prompt visual detalhado em INGLÊS descrevendo um personagem 3D estilo Pixar/Disney de CORPO INTEIRO: corpo humano atlético, bonito e bem proporcionado (físico fitness padrão, ombros largos, braços, pernas e mãos humanas normais, roupas estilosas) e a CABEÇA é a própria ${body.name} (a cabeça inteira é a fruta, não uma fruta pequena com bracinhos), com as CORES NATURAIS E REAIS de ${body.name}, textura realista da casca/superfície, rosto expressivo, acessórios, iluminação de estúdio neutra sem filtro alaranjado, fundo azul-marinho escuro suave",
+  "visualDescription": "Prompt visual detalhado em INGLÊS descrevendo um personagem 3D estilo Pixar/Disney de CORPO INTEIRO: corpo humano bonito e bem proporcionado (braços, pernas e mãos humanas normais, roupa estilosa e acessórios como brincos ou cinto) e a CABEÇA é a própria ${body.name} (a cabeça inteira é a fruta, com folha/cabinho no topo, não uma fruta pequena com bracinhos), com ROSTO MUITO HUMANO e expressivo: olhos grandes e brilhantes com cílios longos, sobrancelhas marcadas, lábios e dentes, emoção forte de novela, com as CORES NATURAIS E REAIS de ${body.name}, textura realista da casca/superfície, rosto expressivo, acessórios, iluminação de estúdio neutra sem filtro alaranjado, fundo azul-marinho escuro suave",
   "videoPromptEn": "Prompt pronto em INGLÊS para gerar um vídeo curto 9:16 do personagem 3D (${body.name} com suas cores naturais autênticas) se apresentando com fala em português brasileiro, expressões faciais ricas e movimento de câmera 3D",
   "voiceProfilePtBr": "Descrição do timbre de voz, sotaque e bordão característico em PT-BR"
 }`;
@@ -115,7 +115,7 @@ Responda EXCLUSIVAMENTE em JSON válido:
 
     const visualPrompt =
       parsed.visualDescription ||
-      `Cute 3D Pixar-style animated ${body.name} character preserving the authentic true-to-life natural colors and skin texture of real ${body.name}, fit athletic well-proportioned human body with normal human arms, legs and hands, the head is the fruit itself with an expressive face, ${body.accessories || "fun expression"}, neutral studio lighting, 8k render`;
+      `Cute 3D Pixar-style animated ${body.name} character preserving the authentic true-to-life natural colors and skin texture of real ${body.name}, well-proportioned human body in a stylish outfit with accessories, normal human arms, legs and hands, the head is the fruit itself with a very human expressive face (big glossy eyes with long eyelashes, defined eyebrows, lips and teeth), ${body.accessories || "fun expression"}, neutral studio lighting, 8k render`;
 
     let imageDataUrl: string | undefined;
     let imageWarning: string | undefined;
@@ -123,7 +123,7 @@ Responda EXCLUSIVAMENTE em JSON válido:
     // 2. Optionally generate 3D portrait image via Gemini Image / Imagen
     if (body.generateImage !== false) {
       try {
-        const fullImgPrompt = `${visualPrompt}. Authentic true-to-life natural colors of ${body.name} (dominant color ${primaryColor}, shadow tone ${secondaryColor}, leaf/detail accent ${accentColor}), strictly faithful to how real ${body.name} looks in nature, no artificial color tint. Full-body standing character shot, head to toe, centered, 3D animated movie still, Pixar and Illumination studio style, realistic fruit texture with subsurface scattering, clean neutral dark navy gradient studio background, no text, no watermark.`;
+        const fullImgPrompt = `${visualPrompt}. Authentic true-to-life natural colors of ${body.name} (dominant color ${primaryColor}, shadow tone ${secondaryColor}, leaf/detail accent ${accentColor}), strictly faithful to how real ${body.name} looks in nature, no artificial color tint. Full-body standing character shot, head to toe, centered, 3D animated movie still, Pixar and Disney studio style, hyper-detailed glossy skin, dramatic cinematic lighting, realistic fruit texture with subsurface scattering, clean neutral dark navy gradient studio background, no text, no watermark.`;
 
         if (imageModel.toLowerCase().startsWith("imagen")) {
           const imgRes = await ai.models.generateImages({
