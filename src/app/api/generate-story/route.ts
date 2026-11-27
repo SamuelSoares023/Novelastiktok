@@ -72,9 +72,10 @@ ${characterBlock}
 
 REGRAS OBRIGATÓRIAS:
 1. O idioma dos títulos, sinopse, falas/diálogos, legenda e descrição de cena deve ser Português do Brasil (PT-BR) bem natural, expressivo e divertido.
-2. O campo "videoPromptEn" DEVE ser escrito em INGLÊS cinematográfico altamente detalhado para geradores de vídeo IA (Google Veo / Gemini Video). Inclua sempre: estilo "Pixar 3D animation, glossy cinematic lighting, expressive talking fruit characters", descrição exata dos personagens que aparecem na cena (mantendo consistência visual), ação clara, expressão facial, cenário, movimento de câmera e indicação do diálogo falado em português brasileiro entre aspas (ex: speaking in Brazilian Portuguese: "...").
-3. Mantenha continuidade entre os ${chaptersCount} capítulos — cada capítulo termina com um mini-gancho que puxa o próximo, e o último capítulo entrega uma reviravolta ou piada final memorável.
-4. Retorne EXATAMENTE esta estrutura JSON:
+2. FÍSICO DOS PERSONAGENS (obrigatório): todo personagem é um híbrido humanoide — corpo humano atlético, bonito e bem definido (físico padrão de modelo fitness: ombros largos, braços e pernas humanos normais, mãos humanas, roupas estilosas e ajustadas) com a CABEÇA sendo a própria fruta/legume/raiz (a cabeça inteira é a fruta, com as cores e textura naturais e o rosto expressivo nela). NUNCA desenhe uma fruta pequena com bracinhos e perninhas. Ignore qualquer menção a "tiny arms and legs" ou "pequenos membros" nas descrições do elenco.
+3. O campo "videoPromptEn" DEVE ser escrito em INGLÊS cinematográfico altamente detalhado para geradores de vídeo IA (Google Veo / Gemini Video). Inclua sempre: estilo "Pixar 3D animation, glossy cinematic lighting", e para CADA personagem da cena a descrição "[nome] — anthropomorphic character with a fit, athletic, well-proportioned human body (broad shoulders, defined muscles, normal human arms, legs and hands, stylish fitted clothes) and a [fruta] as the head (the whole head is the fruit, natural colors and texture, expressive face), not a small fruit with tiny limbs" (mantendo consistência visual entre capítulos), ação clara, expressão facial, cenário, movimento de câmera e indicação do diálogo falado em português brasileiro entre aspas (ex: speaking in Brazilian Portuguese: "...").
+4. Mantenha continuidade entre os ${chaptersCount} capítulos — cada capítulo termina com um mini-gancho que puxa o próximo, e o último capítulo entrega uma reviravolta ou piada final memorável.
+5. Retorne EXATAMENTE esta estrutura JSON:
 {
   "title": "Título chamativo da série/episódio",
   "viralHook": "Frase de gancho dos primeiros 2 segundos para prender retenção",
