@@ -16,6 +16,7 @@ import {
   Sparkles,
   Volume2,
 } from "lucide-react";
+import { readJson } from "@/lib/http";
 import { ChapterVideoState, GeneratedStory, UserSettings } from "@/types/story";
 import { buildApiHeaders } from "@/lib/storage";
 import CharacterAvatar from "./CharacterAvatar";
@@ -204,12 +205,21 @@ export default function ResultStudio({
         }),
       });
 
-      const startData = await startRes.json();
+      const startData = await readJson<{ error?: string; operationName?: string; done?: boolean; videoUri?: string }>(startRes);
       if (!startRes.ok) {
         throw new Error(startData.error || "Não foi possível iniciar a geração do vídeo.");
       }
 
-      const operationName: string = startData.operationName;
+      if (startData.done && startData.videoUri) {
+        const directUrl = await fetchVideoBlobUrl(startData.videoUri, chNum);
+        setVideoStates((prev) => ({
+          ...prev,
+          [chNum]: { status: "done", videoUrl: directUrl, progressText: "Pronto!" },
+        }));
+        return;
+      }
+
+      const operationName: string = startData.operationName || "";
       let attempts = 0;
       const maxAttempts = 60;
 
@@ -234,7 +244,7 @@ export default function ResultStudio({
             headers: buildApiHeaders(settings),
           }
         );
-        const statusData = await statusRes.json();
+        const statusData = await readJson<{ error?: string; done?: boolean; videoUri?: string }>(statusRes);
 
         if (!statusRes.ok || statusData.error) {
           throw new Error(statusData.error || "Erro durante a renderização do vídeo.");

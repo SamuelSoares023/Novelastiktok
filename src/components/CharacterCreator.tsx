@@ -21,6 +21,7 @@ import {
 import { buildApiHeaders } from "@/lib/storage";
 import { inferFruitPalette } from "@/lib/fruitColors";
 import CharacterAvatar from "./CharacterAvatar";
+import { readJson } from "@/lib/http";
 
 interface CharacterCreatorProps {
   settings: UserSettings;
@@ -128,7 +129,7 @@ export default function CharacterCreator({
           imageModel: settings.imageModel,
         }),
       });
-      const data = await res.json();
+      const data = await readJson<{ error?: string; warning?: string; character: GeneratedCharacterResult }>(res);
       if (!res.ok) {
         throw new Error(data.error || "Falha ao criar personagem.");
       }

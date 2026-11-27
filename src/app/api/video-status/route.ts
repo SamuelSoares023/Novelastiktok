@@ -1,20 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveApiKey, verifyAccessPin } from "@/lib/gemini";
 
-interface OperationResponse {
+interface FileResource {
   name?: string;
-  done?: boolean;
-  error?: { message?: string; code?: number };
-  response?: {
-    generateVideoResponse?: {
-      generatedSamples?: Array<{
-        video?: { uri?: string };
-      }>;
-    };
-    generatedVideos?: Array<{
-      video?: { uri?: string };
-    }>;
-  };
+  state?: string;
+  error?: { message?: string };
 }
 
 export async function GET(req: NextRequest) {
@@ -24,59 +14,42 @@ export async function GET(req: NextRequest) {
     }
 
     const operationName = req.nextUrl.searchParams.get("operationName")?.trim();
-    if (!operationName || !operationName.startsWith("models/")) {
+    if (!operationName || !/^files\/[A-Za-z0-9_-]+$/.test(operationName)) {
       return NextResponse.json({ error: "operationName inválido." }, { status: 400 });
     }
 
     const apiKey = resolveApiKey(req);
-    const url = `https://generativelanguage.googleapis.com/v1beta/${operationName}`;
-
-    const res = await fetch(url, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${operationName}`, {
       method: "GET",
-      headers: {
-        "x-goog-api-key": apiKey,
-      },
+      headers: { "x-goog-api-key": apiKey },
       cache: "no-store",
     });
 
     if (!res.ok) {
       const errText = await res.text();
       return NextResponse.json(
-        { error: `Falha ao consultar status do vídeo (${res.status}): ${errText}` },
+        { error: `Falha ao consultar status do vídeo (${res.status}): ${errText.slice(0, 300)}` },
         { status: res.status }
       );
     }
 
-    const data = (await res.json()) as OperationResponse;
+    const data = (await res.json()) as FileResource;
+    const state = (data.state || "").toUpperCase();
 
-    if (data.error) {
+    if (state === "FAILED") {
       return NextResponse.json({
         done: true,
-        error: data.error.message || "Falha na renderização do vídeo pela API.",
+        error: data.error?.message || "Falha na renderização do vídeo pela API.",
       });
     }
 
-    if (!data.done) {
-      return NextResponse.json({
-        done: false,
-        status: "processing",
-      });
-    }
-
-    const videoUri =
-      data.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri ||
-      data.response?.generatedVideos?.[0]?.video?.uri;
-
-    if (!videoUri) {
-      return NextResponse.json({
-        done: true,
-        error: "Operação concluída, mas a API não retornou o link do vídeo (pode ter sido bloqueado por filtro de segurança).",
-      });
+    if (state !== "ACTIVE") {
+      return NextResponse.json({ done: false, status: "processing" });
     }
 
     return NextResponse.json({
       done: true,
-      videoUri,
+      videoUri: `https://generativelanguage.googleapis.com/v1beta/${operationName}:download?alt=media`,
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Erro ao verificar status do vídeo.";

@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 
 export const DEFAULT_TEXT_MODEL = process.env.GEMINI_TEXT_MODEL || "gemini-3.8-flash";
 export const DEFAULT_IMAGE_MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image";
-export const DEFAULT_VIDEO_MODEL = process.env.GEMINI_VIDEO_MODEL || "veo-3.0-generate-001";
+export const DEFAULT_VIDEO_MODEL = process.env.GEMINI_VIDEO_MODEL || "gemini-omni-1.1-flash";
 
 export function verifyAccessPin(req: NextRequest): boolean {
   const requiredPin = process.env.APP_ACCESS_PIN?.trim();

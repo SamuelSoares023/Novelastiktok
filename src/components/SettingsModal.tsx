@@ -142,11 +142,11 @@ export default function SettingsModal({
                 type="text"
                 value={draft.videoModel}
                 onChange={(e) => setDraft({ ...draft, videoModel: e.target.value })}
-                placeholder="veo-3.0-generate-001"
+                placeholder="gemini-omni-1.1-flash"
                 className="w-full rounded-xl bg-navy-950 border border-slate-800 focus:border-purple-500 focus:outline-none px-3.5 py-2.5 min-h-[46px] text-base sm:text-xs font-mono text-white"
               />
               <p className="text-[10px] text-slate-500 mt-1">
-                Exemplos: <code>veo-3.0-generate-001</code>, <code>veo-3.0-fast-generate-001</code> ou <code>veo-2.0-generate-001</code>
+                Padrão: <code>gemini-omni-1.1-flash</code> (o Veo foi desativado pelo Google)
               </p>
             </div>
           </div>

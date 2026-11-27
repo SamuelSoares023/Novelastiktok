@@ -38,6 +38,7 @@ import ResultStudio from "@/components/ResultStudio";
 import SettingsModal from "@/components/SettingsModal";
 import HistoryDrawer from "@/components/HistoryDrawer";
 import PinGate from "@/components/PinGate";
+import { readJson } from "@/lib/http";
 
 export default function HomePage() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -177,7 +178,7 @@ export default function HomePage() {
         }),
       });
 
-      const data = await res.json();
+      const data = await readJson<{ error?: string; story: GeneratedStory }>(res);
       if (!res.ok) {
         throw new Error(data.error || "Erro ao gerar a história.");
       }

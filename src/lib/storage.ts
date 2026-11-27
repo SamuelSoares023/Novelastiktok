@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   customApiKey: "",
   textModel: "gemini-3.8-flash",
   imageModel: "gemini-3.1-flash-image",
-  videoModel: "veo-3.0-generate-001",
+  videoModel: "gemini-omni-1.1-flash",
 };
 
 export function loadStories(): GeneratedStory[] {
@@ -83,6 +83,7 @@ export function loadSettings(): UserSettings {
     // Migra modelos antigos (desativados pelo Google) para os atuais
     if (merged.textModel === "gemini-2.5-flash") merged.textModel = DEFAULT_SETTINGS.textModel;
     if (merged.imageModel === "gemini-2.5-flash-image") merged.imageModel = DEFAULT_SETTINGS.imageModel;
+    if (merged.videoModel.startsWith("veo-")) merged.videoModel = DEFAULT_SETTINGS.videoModel;
     return merged;
   } catch {
     return DEFAULT_SETTINGS;
