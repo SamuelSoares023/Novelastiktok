@@ -7,8 +7,8 @@ export async function GET() {
     requiresPin,
     hasServerKey,
     defaultModels: {
-      textModel: process.env.GEMINI_TEXT_MODEL || "gemini-2.5-flash",
-      imageModel: process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image",
+      textModel: process.env.GEMINI_TEXT_MODEL || "gemini-3.8-flash",
+      imageModel: process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image",
       videoModel: process.env.GEMINI_VIDEO_MODEL || "veo-3.0-generate-001",
     },
   });

@@ -113,7 +113,7 @@ export default function SettingsModal({
                 type="text"
                 value={draft.textModel}
                 onChange={(e) => setDraft({ ...draft, textModel: e.target.value })}
-                placeholder="gemini-2.5-flash"
+                placeholder="gemini-3.8-flash"
                 className="w-full rounded-xl bg-navy-950 border border-slate-800 focus:border-purple-500 focus:outline-none px-3.5 py-2.5 min-h-[46px] text-base sm:text-xs font-mono text-white"
               />
             </div>
@@ -126,11 +126,11 @@ export default function SettingsModal({
                 type="text"
                 value={draft.imageModel}
                 onChange={(e) => setDraft({ ...draft, imageModel: e.target.value })}
-                placeholder="gemini-2.5-flash-image"
+                placeholder="gemini-3.1-flash-image"
                 className="w-full rounded-xl bg-navy-950 border border-slate-800 focus:border-purple-500 focus:outline-none px-3.5 py-2.5 min-h-[46px] text-base sm:text-xs font-mono text-white"
               />
               <p className="text-[10px] text-slate-500 mt-1">
-                Exemplos: <code>gemini-2.5-flash-image</code> ou <code>imagen-3.0-generate-002</code>
+                Exemplos: <code>gemini-3.1-flash-image</code> ou <code>imagen-3.0-generate-002</code>
               </p>
             </div>
 

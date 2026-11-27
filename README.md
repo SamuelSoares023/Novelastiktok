@@ -40,7 +40,7 @@ git push
 3. Em **Environment Variables**, adicione:
    - `GEMINI_API_KEY` → sua chave do [Google AI Studio](https://aistudio.google.com/apikey)
    - `APP_ACCESS_PIN` *(opcional)* → uma senha/PIN pessoal para travar o acesso
-   - `GEMINI_TEXT_MODEL` *(opcional)* → padrão `gemini-2.5-flash`
-   - `GEMINI_IMAGE_MODEL` *(opcional)* → padrão `gemini-2.5-flash-image`
+   - `GEMINI_TEXT_MODEL` *(opcional)* → padrão `gemini-3.8-flash`
+   - `GEMINI_IMAGE_MODEL` *(opcional)* → padrão `gemini-3.1-flash-image`
    - `GEMINI_VIDEO_MODEL` *(opcional)* → padrão `veo-3.0-generate-001`
 4. Toque em **Deploy**. Quando abrir o link no celular, use **Adicionar à tela inicial** para usar em tela cheia como aplicativo!
