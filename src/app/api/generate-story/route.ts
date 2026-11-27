@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   cleanJsonResponse,
+  generateContentWithRetry,
   DEFAULT_TEXT_MODEL,
   getGeminiClient,
   verifyAccessPin,
@@ -97,7 +98,7 @@ REGRAS OBRIGATÓRIAS:
   ]
 }`;
 
-    const response = await ai.models.generateContent({
+    const response = await generateContentWithRetry(ai, {
       model,
       contents: userPrompt,
       config: {

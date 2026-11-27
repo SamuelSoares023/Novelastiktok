@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   cleanJsonResponse,
+  generateContentWithRetry,
   DEFAULT_IMAGE_MODEL,
   DEFAULT_TEXT_MODEL,
   getGeminiClient,
@@ -70,7 +71,7 @@ Responda EXCLUSIVAMENTE em JSON válido:
   "voiceProfilePtBr": "Descrição do timbre de voz, sotaque e bordão característico em PT-BR"
 }`;
 
-    const textRes = await ai.models.generateContent({
+    const textRes = await generateContentWithRetry(ai, {
       model: textModel,
       contents: profilePrompt,
       config: {

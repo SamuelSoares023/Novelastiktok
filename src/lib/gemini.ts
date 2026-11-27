@@ -43,3 +43,38 @@ export function cleanJsonResponse(raw: string): string {
   }
   return trimmed;
 }
+
+const FALLBACK_TEXT_MODEL = "gemini-3.6-flash";
+
+function isOverloaded(err: unknown): boolean {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    msg.includes("503") ||
+    msg.includes("unavailable") ||
+    msg.includes("high demand") ||
+    msg.includes("overloaded") ||
+    msg.includes("429")
+  );
+}
+
+// Chama generateContent com novas tentativas e, se o modelo seguir sobrecarregado,
+// usa um modelo de reserva.
+export async function generateContentWithRetry(
+  ai: GoogleGenAI,
+  params: Parameters<GoogleGenAI["models"]["generateContent"]>[0]
+) {
+  const models = [params.model, ...(params.model !== FALLBACK_TEXT_MODEL ? [FALLBACK_TEXT_MODEL] : [])];
+  let lastErr: unknown;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await ai.models.generateContent({ ...params, model });
+      } catch (err) {
+        lastErr = err;
+        if (!isOverloaded(err)) throw err;
+        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastErr;
+}
